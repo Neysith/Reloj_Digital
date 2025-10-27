@@ -1,0 +1,138 @@
+/* Reset básico - Mantenido */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #000;
+    color: white;
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* --- 1. FONDO (INICIAL) --- */
+#fondo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    
+   
+    background: url('https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExbjltNW4wdzRsdGQyeDl2MDl4dG1ya2tpYXcya2ZmOGYxbzk2dmFhOCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/clnwbP8SbJUvb0Nxty/giphy.gif') no-repeat center center; 
+    background-size: cover;
+    
+    opacity: 0.65; 
+    transition: background-image 1s ease-in-out;
+    filter: blur(1px) saturate(1.2) brightness(0.85); 
+}
+
+
+/* --- 3. CONTENEDOR DEL RELOJ */
+/* .contenedor definen el área donde se aplicará el Glassmorphism. */
+.hero, .contenedor {
+    /* Mantenemos el bloque vacío o las propiedades que no afecten la caja */
+}
+
+/* --- 3. ESTILO DEL RELOJ  --- */
+.reloj {
+    /*  Aumentar el tamaño de fuente para los números */
+    font-size: 6rem; 
+    
+    font-weight: 600;
+    letter-spacing: 6px;
+    color: #fff;
+    text-shadow: 
+        0 0 5px rgba(255, 255, 255, 0.8), 
+        0 0 15px #0ff, 
+        0 0 30px #0ff, 
+        0 0 45px rgba(0, 255, 255, 0.5);
+    margin-bottom: 1.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Estilo para los dos puntos */
+.reloj span:nth-child(even) {
+    color: rgba(255, 255, 255, 0.7);
+    animation: blink 1s infinite;
+}
+
+
+/* --- 4. BOTONES Y CONTROLES --- */
+.controles {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: absolute; 
+    bottom: 50px; 
+    width: 100%; 
+    left: 0;
+}
+
+button {
+    padding: 12px 25px;
+    font-size: 1.05rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 30px; 
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: linear-gradient(45deg, #ff4e50, #f9d423); 
+    color: #333;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+button:hover {
+    transform: scale(1.05); 
+    box-shadow: 0 0 20px rgba(255, 107, 107, 0.7);
+}
+
+/* Botón Encendido */
+#btn-toggle.encendido {
+    background: linear-gradient(45deg, #4ecdc4, #12a69b);
+    color: white;
+    box-shadow: 0 0 20px rgba(78, 205, 196, 0.7);
+}
+
+
+/* --- 5. RESPONSIVE DESIGN --- */
+@media (max-width: 600px) {
+    .contenedor {
+        /* Se mantiene un padding menor para móviles */
+        padding: 1.5rem;
+    }
+    
+    .reloj {
+        /* aumentamos el tamaño de fuente para móviles */
+        font-size: 4rem;
+        letter-spacing: 3px;
+        gap: 5px;
+    }
+    
+    button {
+        padding: 8px 15px;
+        font-size: 0.9rem;
+    }
+    
+    .controles {
+        bottom: 20px; 
+    }
+}
+
+/* --- 6. ANIMACIONES --- */
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="Style.css">
+    <title>Practica Reloj Digital</title>
+</head>
+<body>
+        
+    <audio id="sonido-toggle" src="audio/VIOLENT VIRA - Saccharine (Lyrics _ AMV).mp3" preload="auto" loop></audio>
+
+
+    <div id="fondo"></div>
+
+    <div class="hero">
+        <div class="contenedor">
+            <div class="reloj">
+                <span id="hrs">00</span>
+                <span>:</span>
+                <span id="min">00</span>
+                <span>:</span>
+                <span id="seg">00</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="controles">
+            <button id="btn-toggle">▶️ Encender</button>
+            <button id="btn-cambiar-fondo">🔄 Cambiar Fondo</button>
+        </div>
+
+    <script src="Script.js"></script>
+    <script>
+        
+        let hrs = document.getElementById("hrs");
+        let min = document.getElementById("min");
+        let seg = document.getElementById("seg");
+        
+        setInterval(
+            () => {
+                let tiempoActual = new Date();
+                hrs.textContent = (tiempoActual.getHours() < 10 ? "0" : "") + tiempoActual.getHours();
+                min.textContent = (tiempoActual.getMinutes() < 10 ? "0" : "") + tiempoActual.getMinutes();
+                seg.textContent = (tiempoActual.getSeconds() < 10 ? "0" : "") + tiempoActual.getSeconds();
+        }, 1000);
+        
+    </script>
+ 
+</body>
+</html>
